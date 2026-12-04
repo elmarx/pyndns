@@ -14,6 +14,12 @@ rustPlatform.buildRustPackage rec {
 
   nativeBuildInputs = [
     pkgs.cacert
+    pkgs.pkg-config
+  ];
+
+  # nixpkgs' cargo setup hook sets AWS_LC_SYS_USE_SYSTEM, so aws-lc-sys (rustls) links the system aws-lc
+  buildInputs = [
+    pkgs.aws-lc
   ];
 
   SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
